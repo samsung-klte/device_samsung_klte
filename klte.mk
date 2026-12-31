@@ -48,6 +48,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.touch-service.samsung
 
+# Add updater link
+PRODUCT_SYSTEM_PROPERTIES += \
+    lineage.updater.uri=https://raw.githubusercontent.com/samsung-klte/lineage-ota/refs/heads/main/20/klte.json
+
 # NFC
 $(call inherit-product, device/samsung/msm8974-common/nfc/pn547/product.mk)
 
