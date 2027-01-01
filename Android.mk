@@ -100,3 +100,10 @@ $(TZPR_SYMLINKS): $(LOCAL_INSTALLED_MODULE)
 ALL_DEFAULT_INSTALLED_MODULES += $(TZPR_SYMLINKS)
 
 endif
+
+# Prebuilt DT image
+ifeq ($(TARGET_DEVICE),klte)
+$(PRODUCT_OUT)/dt.img: device/samsung/klte/prebuilt/dt.img
+	$(hide) mkdir -p $(dir $@)
+	$(hide) cp $< $@
+endif
